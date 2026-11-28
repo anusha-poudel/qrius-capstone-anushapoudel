@@ -7,3 +7,6 @@ export function newUser(role: string = 'jobseeker') {
 export function newJob(overrides: object = {}) {
   return { title: 'Software Test Engineer', company: 'F1Soft International', location: 'Kathmandu', job_type: 'full-time', category: 'Quality Assurance', salary_min: 50000, salary_max: 75000, description: 'Test web and API features of our payment products.', requirements: '2+ years of testing experience. Knowledge of Playwright and SQL.', ...overrides };
 }
+export function uniqueTitle(title: string) {
+  return `${title} #${Math.floor(1000 + Math.random() * 9000)}`;
+}
