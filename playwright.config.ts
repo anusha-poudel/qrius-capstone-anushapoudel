@@ -4,16 +4,17 @@ dotenv.config();
 export default defineConfig({
   testDir: './tests',
   outputDir: 'test-results/artifacts',
-  fullyParallel: true,
+  workers: 1,
   reporter: [['html', { outputFolder: 'test-results/html-report', open: 'never' }], ['list']],
   use: {
     baseURL: process.env.BASE_URL || 'http://localhost:3000',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure'
   },
-  projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } }
+    projects: [
+    { name: 'api', testMatch: /api\/.*\.spec\.ts/ },
+    { name: 'chromium', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Safari'] } }
   ]
 });
