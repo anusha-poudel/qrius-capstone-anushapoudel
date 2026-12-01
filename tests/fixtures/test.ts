@@ -20,6 +20,7 @@ type JobWithApplication = {
 };
 type Fixtures = {
   employer: AuthHeaders;
+  employer2: AuthHeaders;
   jobseeker: AuthHeaders;
   makeJob: (overrides?: object) => Promise<Job>;
   db: Pool;
@@ -34,6 +35,7 @@ type Fixtures = {
 };
 export const test = base.extend<Fixtures>({
   employer: async ({ request }, use) => { await use(await loginAs(request, USERS.employer.email)); },
+  employer2: async ({ request }, use) => { await use(await loginAs(request, USERS.employer2.email)); },
   jobseeker: async ({ request }, use) => { await use(await loginAs(request, USERS.jobseeker.email)); },
   makeJob: async ({ request, employer }, use) => {
     const ids: number[] = [];

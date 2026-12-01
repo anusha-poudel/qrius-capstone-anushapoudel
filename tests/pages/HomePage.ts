@@ -10,6 +10,7 @@ export class HomePage extends BasePage {
   readonly jobCards: Locator;
   readonly emptyMessage: Locator;
   readonly prevButton: Locator;
+  readonly jobCardImages: Locator;
   constructor(page: Page) {
     super(page);
     this.searchInput = page.getByPlaceholder('Search jobs, companies, skills...');
@@ -20,6 +21,7 @@ export class HomePage extends BasePage {
     this.jobCards = page.getByRole('button', { name: /^View .+ at / });
     this.emptyMessage = page.getByRole('heading', { name: 'No jobs found' });
     this.prevButton = page.getByRole('button', { name: 'Prev' });
+    this.jobCardImages = page.locator('.job-card img');
   }
   async goto() {
     await Promise.all([this.page.waitForResponse(JOBS_RESPONSE), this.open()]);
