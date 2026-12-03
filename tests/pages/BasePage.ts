@@ -20,4 +20,17 @@ export class BasePage {
   async open() {
     await this.page.goto('/');
   }
+    async pressKey(key: string) {
+    await this.page.keyboard.press(key);
+  }
+  async unlabelledControls() {
+    return this.page.locator('input:not([type=hidden]), select, textarea').evaluateAll(function (controls) {
+      return controls.filter(function (control) {
+        const field = control as HTMLInputElement;
+        return !(field.labels && field.labels.length) && !field.getAttribute('aria-label') && !field.getAttribute('aria-labelledby');
+      }).map(function (control) {
+        return control.id || control.getAttribute('placeholder') || control.tagName;
+      });
+    });
+  }
 }

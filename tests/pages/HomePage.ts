@@ -51,6 +51,16 @@ export class HomePage extends BasePage {
   async openJob(title: string) {
     await this.jobCard(title).click();
   }
+  async tabToFirstJobCard() {
+    for (let i = 0; i < 25; i++) {
+      await this.pressKey('Tab');
+      const focused = await this.jobCards.first().evaluate(function (card) {
+        return card === document.activeElement;
+      });
+      if (focused) return true;
+    }
+    return false;
+  }
   async jobTitles() {
     return this.jobCards.locator('h3').allInnerTexts();
   }
