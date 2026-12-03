@@ -16,6 +16,7 @@ export default defineConfig({
     { name: 'chromium', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Firefox'] } },
     { name: 'webkit', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Safari'] } },
-    { name: 'api', testMatch: /(api|db|security)\/.*\.spec\.ts/ }
+    { name: 'api', testMatch: /(api|db|security)\/.*\.spec\.ts/ },
+    { name: 'chromium', testMatch: /(ui|accessibility)\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } }
   ]
 });
