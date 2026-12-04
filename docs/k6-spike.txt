@@ -1,0 +1,38 @@
+﻿
+
+  Γûê THRESHOLDS 
+
+    http_req_duration
+    Γ£ô 'p(99)<2000' p(99)=29.93ms
+
+    http_req_failed
+    Γ£ô 'rate<0.1' rate=0.00%
+
+
+  Γûê TOTAL RESULTS 
+
+    checks_total.......: 1590    61.331014/s
+    checks_succeeded...: 100.00% 1590 out of 1590
+    checks_failed......: 0.00%   0 out of 1590
+
+    Γ£ô status is 200
+    Γ£ô response has a jobs list
+
+    HTTP
+    http_req_duration..............: avg=6.68ms min=301.59┬╡s med=3.67ms max=661.41ms p(90)=9.02ms p(95)=10.99ms
+      { expected_response:true }...: avg=6.68ms min=301.59┬╡s med=3.67ms max=661.41ms p(90)=9.02ms p(95)=10.99ms
+    http_req_failed................: 0.00%  0 out of 795
+    http_reqs......................: 795    30.665507/s
+
+    EXECUTION
+    iteration_duration.............: avg=1s     min=1s       med=1s     max=1.78s    p(90)=1.01s  p(95)=1.01s  
+    iterations.....................: 795    30.665507/s
+    vus............................: 5      min=1        max=50
+    vus_max........................: 50     min=50       max=50
+
+    NETWORK
+    data_received..................: 4.7 MB 182 kB/s
+    data_sent......................: 75 kB  2.9 kB/s
+
+
+

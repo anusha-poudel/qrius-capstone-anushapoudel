@@ -1,0 +1,48 @@
+﻿
+
+  Γûê THRESHOLDS 
+
+    checks
+    Γ£ô 'rate==1' rate=100.00%
+
+    http_req_duration{scenario:dashboard}
+    Γ£ô 'p(95)<1000' p(95)=7.09ms
+
+    http_req_duration{scenario:login}
+    Γ£ô 'p(95)<1000' p(95)=125.5ms
+
+    http_req_failed
+    Γ£ô 'rate<0.01' rate=0.00%
+
+
+  Γûê TOTAL RESULTS 
+
+    checks_total.......: 210     7.735114/s
+    checks_succeeded...: 100.00% 210 out of 210
+    checks_failed......: 0.00%   0 out of 210
+
+    Γ£ô dashboard: status is 200
+    Γ£ô dashboard: response has an applications list
+    Γ£ô login: status is 200
+    Γ£ô login: response has a token
+
+    HTTP
+    http_req_duration..............: avg=39.49ms min=840.2┬╡s med=27.95ms max=148.53ms p(90)=92.43ms  p(95)=116.56ms
+      { expected_response:true }...: avg=39.49ms min=840.2┬╡s med=27.95ms max=148.53ms p(90)=92.43ms  p(95)=116.56ms
+      { scenario:dashboard }.......: avg=5.29ms  min=840.2┬╡s med=3.22ms  max=122.16ms p(90)=5.63ms   p(95)=7.09ms  
+      { scenario:login }...........: avg=74.18ms min=48.45ms med=65.66ms max=148.53ms p(90)=110.98ms p(95)=125.5ms 
+    http_req_failed................: 0.00%  0 out of 106
+    http_reqs......................: 106    3.904391/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.03s   min=2s      med=2.01s   max=2.15s    p(90)=2.09s    p(95)=2.11s   
+    iterations.....................: 105    3.867557/s
+    vus............................: 1      min=1        max=10
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 122 kB 4.5 kB/s
+    data_sent......................: 26 kB  967 B/s
+
+
+
