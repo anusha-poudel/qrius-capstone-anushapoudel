@@ -12,11 +12,10 @@ export default defineConfig({
     screenshot: 'only-on-failure'
   },
     projects: [
-    { name: 'api', testMatch: /(api|db)\/.*\.spec\.ts/ },
     { name: 'chromium', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Firefox'] } },
     { name: 'webkit', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Safari'] } },
-    { name: 'api', testMatch: /(api|db|security)\/.*\.spec\.ts/ },
+    { name: 'api', testMatch: /(api|db|security|performance)\/.*\.spec\.ts/ },
     { name: 'chromium', testMatch: /(ui|accessibility)\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } }
   ]
 });
